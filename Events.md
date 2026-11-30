@@ -3,6 +3,10 @@
 ### What Are Events?
 Events are special versions of the wheel that take place for special occasions. Events may have their own rules or addons that differ from the normal wheel.
 
+# Season Events
+
+Season events are events that trigger at spesific times of the year 
+
 ## HalloWheel
 
 - From October 17th - 31st only spooky films can be put on the wheel.
@@ -16,6 +20,10 @@ Events are special versions of the wheel that take place for special occasions. 
     - Is about Christmas
     - Has clear wintery and festive themes
 - Films Celebrating other winter holidays are valid (e.g. Hanukkah, Kwanzaa, Winter Solstice, etc.)
+
+# Triggered Events
+
+Triggered events are events that are trigger by the host for veriety  
 
 ## The Winner Takes It All
 
