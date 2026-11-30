@@ -18,13 +18,14 @@ If its your first ever wheel, you get 2 skips, you are also exempt from the 15mi
 ## 15min Rule
 The wheel host can trigger a 15min timer, this is a hard cut off for film selection, any slots not filled in when the timer runs out will be lost.
 
+## Language Rule
+As the wheel is English-speaking, films must have an English dub available for accessibility.
+
 ## Repeat Rule
 A film that wins the wheel is banned for the rest of the calendar year to encourage variety. The list of films that have won in the current year can be seen [here](https://github.com/Andy-Mckelvey05/TheWheel/blob/main/Banned%20Movies.txt).
 
 ## Sequel Rule
 A sequel film cannot be put on the wheel until its predecessors have been seen by the wheel.
-
-### Helpful Examples
 
 - Chooseing release order or chronological order is decided case by case.
     - For example, `Star Wars` could start from `Episode I` or `Episode IV`
@@ -37,6 +38,3 @@ A sequel film cannot be put on the wheel until its predecessors have been seen b
 
 ### Sequel Veto
 Since films may have already been watched outside of the wheel's scope, a participant can call for a Sequel Veto vote. If the wheel's participants agree **unanimously**, the sequel can be put on the wheel.
-
-## Language Rule
-As the wheel is English-speaking, films must have an English dub available for accessibility.
