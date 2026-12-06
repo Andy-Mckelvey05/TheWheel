@@ -8,7 +8,10 @@ namespace The_Wheel_Query_Tool
 {
     public partial class frm_WheelQueryTool : Form
     {
+        private List<WheelSubmission> allSubmissions = new();
+
         private List<WheelSubmission> submissions = new();
+
         private List<(string Name, string Query)> savedQueries = new();
 
         public frm_WheelQueryTool()
@@ -116,9 +119,9 @@ namespace The_Wheel_Query_Tool
 
                 using var reader = command.ExecuteReader();
 
-                submissions = LoadSubmissions(reader);
+                allSubmissions = LoadSubmissions(reader);
 
-                DisplaySubmissions();
+                ApplySearchFilter();
             }
             catch (Exception ex)
             {
@@ -207,6 +210,29 @@ namespace The_Wheel_Query_Tool
             txb_QueryInput.Text = selectedQuery.Query
                 .Replace("\n", Environment.NewLine)
                 .Replace("\t", "    ");
+        }
+
+        #endregion
+
+
+        #region Search
+
+        private void txb_SearchInput_TextChanged(object sender, EventArgs e)
+        {
+            ApplySearchFilter();
+        }
+
+        private void ApplySearchFilter()
+        {
+            string searchText = txb_SearchInput.Text;
+
+            submissions = string.IsNullOrEmpty(searchText)
+                ? allSubmissions.ToList()
+                : allSubmissions
+                    .Where(x => x.MovieName.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+            DisplaySubmissions();
         }
 
         #endregion
@@ -451,13 +477,13 @@ namespace The_Wheel_Query_Tool
 
         private void RefreshDisplay()
         {
-            DisplaySubmissions();
+            ApplySearchFilter();
         }
 
 
         private void btn_NameAtoZ_Click(object sender, EventArgs e)
         {
-            submissions = submissions
+            allSubmissions = allSubmissions
                 .OrderBy(x => x.MovieName)
                 .ToList();
 
@@ -467,7 +493,7 @@ namespace The_Wheel_Query_Tool
 
         private void btn_NameZtoA_Click(object sender, EventArgs e)
         {
-            submissions = submissions
+            allSubmissions = allSubmissions
                 .OrderByDescending(x => x.MovieName)
                 .ToList();
 
@@ -477,7 +503,7 @@ namespace The_Wheel_Query_Tool
 
         private void btn_YearOldtoNew_Click(object sender, EventArgs e)
         {
-            submissions = submissions
+            allSubmissions = allSubmissions
                 .OrderBy(x => x.ReleaseYear)
                 .ToList();
 
@@ -487,7 +513,7 @@ namespace The_Wheel_Query_Tool
 
         private void btn_YearNewtoOld_Click(object sender, EventArgs e)
         {
-            submissions = submissions
+            allSubmissions = allSubmissions
                 .OrderByDescending(x => x.ReleaseYear)
                 .ToList();
 
@@ -497,7 +523,7 @@ namespace The_Wheel_Query_Tool
 
         private void btn_WinsOldtoNew_Click(object sender, EventArgs e)
         {
-            submissions = submissions
+            allSubmissions = allSubmissions
                 .OrderBy(x =>
                     x.DatesWon.Count > 0
                     ? x.DatesWon.Min()
@@ -510,7 +536,7 @@ namespace The_Wheel_Query_Tool
 
         private void btn_WinsNewtoOld_Click(object sender, EventArgs e)
         {
-            submissions = submissions
+            allSubmissions = allSubmissions
                 .OrderByDescending(x =>
                     x.DatesWon.Count > 0
                     ? x.DatesWon.Max()

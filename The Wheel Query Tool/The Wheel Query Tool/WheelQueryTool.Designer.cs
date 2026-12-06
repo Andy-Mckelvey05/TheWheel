@@ -44,6 +44,8 @@
             lbl_Name = new Label();
             cmb_CustomQuerys = new ComboBox();
             btn_AddRecordFormDisplay = new Button();
+            txb_SearchInput = new TextBox();
+            lbl_Search = new Label();
             gbx_Sorting.SuspendLayout();
             SuspendLayout();
             // 
@@ -53,7 +55,7 @@
             btn_CustomQuery.FlatAppearance.BorderColor = Color.Black;
             btn_CustomQuery.FlatStyle = FlatStyle.Flat;
             btn_CustomQuery.Font = new Font("Consolas", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_CustomQuery.Location = new Point(712, 267);
+            btn_CustomQuery.Location = new Point(712, 318);
             btn_CustomQuery.Name = "btn_CustomQuery";
             btn_CustomQuery.Size = new Size(322, 72);
             btn_CustomQuery.TabIndex = 0;
@@ -66,11 +68,11 @@
             txb_QueryInput.AcceptsReturn = true;
             txb_QueryInput.BackColor = Color.FromArgb(255, 255, 186);
             txb_QueryInput.BorderStyle = BorderStyle.None;
-            txb_QueryInput.Location = new Point(712, 378);
+            txb_QueryInput.Location = new Point(712, 429);
             txb_QueryInput.Multiline = true;
             txb_QueryInput.Name = "txb_QueryInput";
             txb_QueryInput.ScrollBars = ScrollBars.Both;
-            txb_QueryInput.Size = new Size(322, 226);
+            txb_QueryInput.Size = new Size(322, 175);
             txb_QueryInput.TabIndex = 1;
             txb_QueryInput.WordWrap = false;
             // 
@@ -226,7 +228,7 @@
             cmb_CustomQuerys.FlatStyle = FlatStyle.Flat;
             cmb_CustomQuerys.Font = new Font("Consolas", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmb_CustomQuerys.FormattingEnabled = true;
-            cmb_CustomQuerys.Location = new Point(712, 345);
+            cmb_CustomQuerys.Location = new Point(712, 396);
             cmb_CustomQuerys.Name = "cmb_CustomQuerys";
             cmb_CustomQuerys.Size = new Size(322, 27);
             cmb_CustomQuerys.TabIndex = 4;
@@ -246,12 +248,34 @@
             btn_AddRecordFormDisplay.UseVisualStyleBackColor = false;
             btn_AddRecordFormDisplay.Click += btn_AddRecordFormDisplay_Click;
             // 
+            // txb_SearchInput
+            // 
+            txb_SearchInput.BackColor = Color.FromArgb(186, 255, 201);
+            txb_SearchInput.Font = new Font("Consolas", 12F);
+            txb_SearchInput.Location = new Point(712, 286);
+            txb_SearchInput.Name = "txb_SearchInput";
+            txb_SearchInput.Size = new Size(322, 26);
+            txb_SearchInput.TabIndex = 6;
+            txb_SearchInput.TextChanged += txb_SearchInput_TextChanged;
+            // 
+            // lbl_Search
+            // 
+            lbl_Search.AutoSize = true;
+            lbl_Search.Font = new Font("Consolas", 12F);
+            lbl_Search.Location = new Point(712, 264);
+            lbl_Search.Name = "lbl_Search";
+            lbl_Search.Size = new Size(108, 19);
+            lbl_Search.TabIndex = 7;
+            lbl_Search.Text = "Search For:";
+            // 
             // frm_WheelQueryTool
             // 
             AutoScaleDimensions = new SizeF(7F, 14F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 179, 186);
             ClientSize = new Size(1046, 616);
+            Controls.Add(lbl_Search);
+            Controls.Add(txb_SearchInput);
             Controls.Add(btn_AddRecordFormDisplay);
             Controls.Add(cmb_CustomQuerys);
             Controls.Add(gbx_Sorting);
@@ -287,5 +311,7 @@
         private Label lbl_Name;
         private ComboBox cmb_CustomQuerys;
         private Button btn_AddRecordFormDisplay;
+        private TextBox txb_SearchInput;
+        private Label lbl_Search;
     }
 }
