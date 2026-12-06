@@ -81,6 +81,7 @@
             ltb_QueryDisplay.BackColor = Color.FromArgb(255, 255, 186);
             ltb_QueryDisplay.Font = new Font("Consolas", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ltb_QueryDisplay.FormattingEnabled = true;
+            ltb_QueryDisplay.IntegralHeight = false;
             ltb_QueryDisplay.ItemHeight = 14;
             ltb_QueryDisplay.Location = new Point(12, 12);
             ltb_QueryDisplay.Name = "ltb_QueryDisplay";
