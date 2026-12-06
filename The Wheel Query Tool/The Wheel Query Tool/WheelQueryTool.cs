@@ -46,19 +46,18 @@ namespace The_Wheel_Query_Tool
 
             while (reader.Read())
             {
-                WheelSubmission submission = new();
+                string movieName = reader["movie_name"]?.ToString() ?? "";
 
-
-                submission.MovieName = reader["movie_name"]?.ToString() ?? "";
-
+                int releaseYear = 0;
 
                 if (reader["release_year"] != DBNull.Value)
                 {
-                    submission.ReleaseYear = Convert.ToInt32(reader["release_year"]);
+                    releaseYear = Convert.ToInt32(reader["release_year"]);
                 }
 
-                submission.LetterboxdLink = reader["letterboxd_link"]?.ToString() ?? "";
+                string letterboxdLink = reader["letterboxd_link"]?.ToString() ?? "";
 
+                List<DateTime> datesWon = new();
                 string datesJson = reader["dates_won"]?.ToString() ?? "[]";
 
                 try
@@ -69,13 +68,15 @@ namespace The_Wheel_Query_Tool
                     {
                         foreach (string date in dates)
                         {
-                            submission.DatesWon.Add(
-                                DateTime.ParseExact(
+                            if (DateTime.TryParseExact(
                                     date,
                                     "yyyy-MM-dd",
-                                    CultureInfo.InvariantCulture
-                                )
-                            );
+                                    CultureInfo.InvariantCulture,
+                                    DateTimeStyles.None,
+                                    out DateTime winDate))
+                            {
+                                datesWon.Add(winDate);
+                            }
                         }
                     }
                 }
@@ -84,7 +85,29 @@ namespace The_Wheel_Query_Tool
                     // Ignore Invalid Dates
                 }
 
-                results.Add(submission);
+                if (datesWon.Count == 0)
+                {
+                    results.Add(new WheelSubmission
+                    {
+                        MovieName = movieName,
+                        ReleaseYear = releaseYear,
+                        LetterboxdLink = letterboxdLink,
+                        DateWon = null
+                    });
+
+                    continue;
+                }
+
+                foreach (DateTime winDate in datesWon.OrderBy(x => x))
+                {
+                    results.Add(new WheelSubmission
+                    {
+                        MovieName = movieName,
+                        ReleaseYear = releaseYear,
+                        LetterboxdLink = letterboxdLink,
+                        DateWon = winDate
+                    });
+                }
             }
 
             return results;
@@ -249,7 +272,7 @@ namespace The_Wheel_Query_Tool
                 "#:",
                 "Movie Name:",
                 "Year:",
-                "Dates Won:"
+                "Date Won:"
             };
 
             int numberWidth = Math.Max(
@@ -259,108 +282,40 @@ namespace The_Wheel_Query_Tool
 
             int movieNameWidth = header[1].Length;
             int yearWidth = header[2].Length;
-            int datesWidth = header[3].Length;
+            int dateWidth = header[3].Length;
 
             foreach (WheelSubmission movie in submissions)
             {
                 movieNameWidth = Math.Max(movieNameWidth, movie.MovieName.Length);
                 yearWidth = Math.Max(yearWidth, movie.ReleaseYear.ToString().Length);
-
-                if (movie.DatesWon.Count > 0)
-                {
-                    foreach (DateTime date in movie.DatesWon)
-                    {
-                        string dateText = date.ToString("dd/MM/yyyy");
-                        datesWidth = Math.Max(datesWidth, dateText.Length);
-                    }
-                }
+                dateWidth = Math.Max(dateWidth, movie.DateWonDisplay().Length);
             }
 
-            ltb_QueryDisplay.Items.Add(
-                FormatColumns(
-                    [
-                        "#:",
-                        "Movie Name:",
-                        "Year:",
-                        "Dates Won:"
-                    ],
-                    [
-                        numberWidth,
-                        movieNameWidth,
-                        yearWidth,
-                        datesWidth
-                    ]
-                )
-            );
+            int[] widths =
+            {
+                numberWidth,
+                movieNameWidth,
+                yearWidth,
+                dateWidth
+            };
 
+            ltb_QueryDisplay.Items.Add(FormatColumns(header, widths));
 
             int rowNumber = 1;
 
             foreach (WheelSubmission movie in submissions)
             {
-                List<DateTime> sortedDates = movie.DatesWon.OrderBy(x => x).ToList();
-
-                if (sortedDates.Count == 0)
-                {
-                    ltb_QueryDisplay.Items.Add(
-                        FormatColumns(
-                            [
-                                rowNumber.ToString(),
-                                movie.MovieName,
-                                movie.ReleaseYear.ToString(),
-                                ""
-                            ],
-                            [
-                                numberWidth,
-                                movieNameWidth,
-                                yearWidth,
-                                datesWidth
-                            ]
-                        )
-                    );
-
-                    rowNumber++;
-                    continue;
-                }
-
-
                 ltb_QueryDisplay.Items.Add(
                     FormatColumns(
                         [
                             rowNumber.ToString(),
                             movie.MovieName,
                             movie.ReleaseYear.ToString(),
-                            sortedDates[0].ToString("dd/MM/yyyy")
+                            movie.DateWonDisplay()
                         ],
-                        [
-                            numberWidth,
-                            movieNameWidth,
-                            yearWidth,
-                            datesWidth
-                        ]
+                        widths
                     )
                 );
-
-
-                for (int i = 1; i < sortedDates.Count; i++)
-                {
-                    ltb_QueryDisplay.Items.Add(
-                        FormatColumns(
-                            [
-                                "",
-                                "",
-                                "",
-                                sortedDates[i].ToString("dd/MM/yyyy")
-                            ],
-                            [
-                                numberWidth,
-                                movieNameWidth,
-                                yearWidth,
-                                datesWidth
-                            ]
-                        )
-                    );
-                }
 
                 rowNumber++;
             }
@@ -436,37 +391,22 @@ namespace The_Wheel_Query_Tool
         {
             int selectedIndex = ltb_QueryDisplay.SelectedIndex;
 
-            if (selectedIndex <= 0)
+            if (selectedIndex <= 0 || selectedIndex > submissions.Count)
             {
                 return;
             }
 
-            int currentRow = 1;
+            WheelSubmission movie = submissions[selectedIndex - 1];
 
-            for (int movieIndex = 0; movieIndex < submissions.Count; movieIndex++)
+            if (!string.IsNullOrWhiteSpace(movie.LetterboxdLink))
             {
-                WheelSubmission movie = submissions[movieIndex];
-
-                int rowsForMovie = Math.Max(1, movie.DatesWon.Count);
-
-                if (selectedIndex >= currentRow &&
-                    selectedIndex < currentRow + rowsForMovie)
-                {
-                    if (!string.IsNullOrWhiteSpace(movie.LetterboxdLink))
+                Process.Start(
+                    new ProcessStartInfo
                     {
-                        Process.Start(
-                            new ProcessStartInfo
-                            {
-                                FileName = movie.LetterboxdLink,
-                                UseShellExecute = true
-                            }
-                        );
+                        FileName = movie.LetterboxdLink,
+                        UseShellExecute = true
                     }
-
-                    return;
-                }
-
-                currentRow += rowsForMovie;
+                );
             }
         }
 
@@ -485,6 +425,8 @@ namespace The_Wheel_Query_Tool
         {
             allSubmissions = allSubmissions
                 .OrderBy(x => x.MovieName)
+                .ThenBy(x => x.ReleaseYear)
+                .ThenBy(x => x.DateWon)
                 .ToList();
 
             RefreshDisplay();
@@ -495,6 +437,8 @@ namespace The_Wheel_Query_Tool
         {
             allSubmissions = allSubmissions
                 .OrderByDescending(x => x.MovieName)
+                .ThenBy(x => x.ReleaseYear)
+                .ThenBy(x => x.DateWon)
                 .ToList();
 
             RefreshDisplay();
@@ -505,6 +449,8 @@ namespace The_Wheel_Query_Tool
         {
             allSubmissions = allSubmissions
                 .OrderBy(x => x.ReleaseYear)
+                .ThenBy(x => x.MovieName)
+                .ThenBy(x => x.DateWon)
                 .ToList();
 
             RefreshDisplay();
@@ -515,6 +461,8 @@ namespace The_Wheel_Query_Tool
         {
             allSubmissions = allSubmissions
                 .OrderByDescending(x => x.ReleaseYear)
+                .ThenBy(x => x.MovieName)
+                .ThenBy(x => x.DateWon)
                 .ToList();
 
             RefreshDisplay();
@@ -524,10 +472,8 @@ namespace The_Wheel_Query_Tool
         private void btn_WinsOldtoNew_Click(object sender, EventArgs e)
         {
             allSubmissions = allSubmissions
-                .OrderBy(x =>
-                    x.DatesWon.Count > 0
-                    ? x.DatesWon.Min()
-                    : DateTime.MaxValue)
+                .OrderBy(x => x.DateWon ?? DateTime.MaxValue)
+                .ThenBy(x => x.MovieName)
                 .ToList();
 
             RefreshDisplay();
@@ -537,10 +483,8 @@ namespace The_Wheel_Query_Tool
         private void btn_WinsNewtoOld_Click(object sender, EventArgs e)
         {
             allSubmissions = allSubmissions
-                .OrderByDescending(x =>
-                    x.DatesWon.Count > 0
-                    ? x.DatesWon.Max()
-                    : DateTime.MinValue)
+                .OrderByDescending(x => x.DateWon ?? DateTime.MinValue)
+                .ThenBy(x => x.MovieName)
                 .ToList();
 
             RefreshDisplay();

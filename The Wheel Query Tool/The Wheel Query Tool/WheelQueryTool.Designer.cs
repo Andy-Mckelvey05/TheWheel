@@ -71,7 +71,7 @@
             txb_QueryInput.Location = new Point(712, 429);
             txb_QueryInput.Multiline = true;
             txb_QueryInput.Name = "txb_QueryInput";
-            txb_QueryInput.ScrollBars = ScrollBars.Both;
+            txb_QueryInput.ScrollBars = ScrollBars.Vertical;
             txb_QueryInput.Size = new Size(322, 175);
             txb_QueryInput.TabIndex = 1;
             txb_QueryInput.WordWrap = false;
@@ -264,9 +264,9 @@
             lbl_Search.Font = new Font("Consolas", 12F);
             lbl_Search.Location = new Point(712, 264);
             lbl_Search.Name = "lbl_Search";
-            lbl_Search.Size = new Size(108, 19);
+            lbl_Search.Size = new Size(72, 19);
             lbl_Search.TabIndex = 7;
-            lbl_Search.Text = "Search For:";
+            lbl_Search.Text = "Search:";
             // 
             // frm_WheelQueryTool
             // 
