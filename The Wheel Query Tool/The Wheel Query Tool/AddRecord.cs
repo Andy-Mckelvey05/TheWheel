@@ -18,8 +18,48 @@ namespace The_Wheel_Query_Tool
 
         private void btn_AddRecord_Click(object sender, EventArgs e)
         {
-            string movieName = txb_MovieNameInput.Text.Trim();
-            string letterboxdLink = txb_LetterboxdLinkInput.Text.Trim();
+            string movieName = SanitiseText(txb_MovieNameInput.Text);
+            string letterboxdLink = SanitiseText(txb_LetterboxdLinkInput.Text);
+
+            txb_MovieNameInput.Text = movieName;
+            txb_LetterboxdLinkInput.Text = letterboxdLink;
+
+            List<string> notAllowedInName = FindNotAllowedCharacters(movieName);
+            List<string> notAllowedInLink = FindNotAllowedCharacters(letterboxdLink);
+
+            if (notAllowedInName.Count > 0 || notAllowedInLink.Count > 0)
+            {
+                StringBuilder message = new();
+
+                message.AppendLine("Some characters aren't allowed. Please edit them and press Add again.");
+                message.AppendLine();
+
+                if (notAllowedInName.Count > 0)
+                {
+                    message.AppendLine("Movie name:  " + string.Join("  ", notAllowedInName));
+                }
+
+                if (notAllowedInLink.Count > 0)
+                {
+                    message.AppendLine("Letterboxd link:  " + string.Join("  ", notAllowedInLink));
+                }
+
+                MessageBox.Show(
+                    message.ToString(),
+                    "Characters Not Allowed"
+                );
+
+                if (notAllowedInName.Count > 0)
+                {
+                    txb_MovieNameInput.Focus();
+                }
+                else
+                {
+                    txb_LetterboxdLinkInput.Focus();
+                }
+
+                return;
+            }
 
             if (string.IsNullOrWhiteSpace(movieName))
             {
@@ -55,6 +95,121 @@ namespace The_Wheel_Query_Tool
 
             SaveSubmission(movieName, releaseYear, letterboxdLink, winDate);
         }
+
+        #region Sanitise
+
+        private const string AllowedCharacters =
+            "abcdefghijklmnopqrstuvwxyz" +
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+            "0123456789" +
+            " !\"#$£%&'()*+,-./:;<=>?@\\[]^_`|{}~";
+
+
+        private static readonly Dictionary<char, string> KeyboardReplacements = new()
+        {
+            // apostrophes
+            ['\u2018'] = "'",
+            ['\u2019'] = "'",
+            ['\u201A'] = "'",
+            ['\u201B'] = "'",
+            ['\u2032'] = "'",
+            ['\u00B4'] = "'",
+            ['\u02BC'] = "'",
+
+            // quotes
+            ['\u201C'] = "\"",
+            ['\u201D'] = "\"",
+            ['\u201E'] = "\"",
+            ['\u201F'] = "\"",
+            ['\u2033'] = "\"",
+            ['\u00AB'] = "\"",
+            ['\u00BB'] = "\"",
+
+            // Dash symbols
+            ['\u2212'] = "-",
+            ['\u2043'] = "-",
+            ['\u00B7'] = "-",
+
+            // Maths Symbols
+            ['\u2044'] = "/",
+            ['\u2215'] = "/",
+            ['\u00D7'] = "x",
+            ['\u2022'] = "*",
+        };
+
+        private static string SanitiseText(string text)
+        {
+            StringBuilder cleaned = new();
+
+            string normalised;
+
+            try
+            {
+                normalised = text.Normalize(NormalizationForm.FormKD);
+            }
+            catch (ArgumentException)
+            {
+                normalised = text;
+            }
+
+            foreach (Rune rune in normalised.EnumerateRunes())
+            {
+                UnicodeCategory category = Rune.GetUnicodeCategory(rune);
+
+                if (rune.Value == ' ' ||
+                    (rune.IsBmp && AllowedCharacters.Contains((char)rune.Value)))
+                {
+                    cleaned.Append(rune.ToString());
+                }
+                else if (Rune.IsWhiteSpace(rune) || category == UnicodeCategory.SpaceSeparator)
+                {
+                    cleaned.Append(' ');
+                }
+                else if (category == UnicodeCategory.DashPunctuation)
+                {
+                    cleaned.Append('-');
+                }
+                else if (rune.IsBmp &&
+                         KeyboardReplacements.TryGetValue((char)rune.Value, out string? replacement))
+                {
+                    cleaned.Append(replacement);
+                }
+                else if (category == UnicodeCategory.NonSpacingMark ||
+                         category == UnicodeCategory.Format ||
+                         category == UnicodeCategory.Control)
+                {
+                }
+                else
+                {
+                    cleaned.Append(rune.ToString());
+                }
+            }
+
+            return string.Join(
+                " ",
+                cleaned.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            );
+        }
+
+        private static List<string> FindNotAllowedCharacters(string text)
+        {
+            List<string> notAllowed = new();
+
+            foreach (Rune rune in text.EnumerateRunes())
+            {
+                bool allowed = rune.IsBmp && AllowedCharacters.Contains((char)rune.Value);
+
+                if (!allowed && !notAllowed.Contains(rune.ToString()))
+                {
+                    notAllowed.Add(rune.ToString());
+                }
+            }
+
+            return notAllowed;
+        }
+
+        #endregion
+
 
         private void SaveSubmission(string movieName, int releaseYear, string letterboxdLink, DateTime winDate)
         {
