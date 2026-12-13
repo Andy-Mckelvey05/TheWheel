@@ -170,7 +170,7 @@
             btn_NameZtoA.FlatAppearance.BorderColor = Color.Black;
             btn_NameZtoA.FlatStyle = FlatStyle.Flat;
             btn_NameZtoA.Font = new Font("Consolas", 12F, FontStyle.Bold);
-            btn_NameZtoA.Location = new Point(4, 104);
+            btn_NameZtoA.Location = new Point(6, 104);
             btn_NameZtoA.Name = "btn_NameZtoA";
             btn_NameZtoA.Size = new Size(100, 48);
             btn_NameZtoA.TabIndex = 4;
