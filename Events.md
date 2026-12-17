@@ -22,6 +22,7 @@ Seasonal events happen at specific times of the year.
     - Is about Christmas, or
     - Has clear wintery and festive themes.
 - Films Celebrating other winter holidays are valid (e.g. Hanukkah, Kwanzaa, Winter Solstice, etc.)
+- `Sequel Rule` Does not apply during this event.
 
 # Triggered Events
 

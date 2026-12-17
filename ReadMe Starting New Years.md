@@ -4,7 +4,7 @@ The wheel is a community event that allows people to have a chance to share film
 ## Info
 
 ### What Is The Wheel?
-Each participant lists _X_ films, each one of these films is put into a randomized wheel.
+Each participant lists *X* films, each one of these films is put into a randomized wheel.
 The film selected by the wheel is removed unless skipped, this is repeated until one film remains. We all then watch the last remaining film.
 
 ### What Is A Skip?
@@ -15,8 +15,9 @@ If its your first ever wheel, you get 2 skips, you are also exempt from the 15mi
 
 # Rules
 
-## 15min Rule
-The wheel host can trigger a 15min timer, this is a hard cut off for film selection, any slots not filled in when the timer runs out will be lost.
+## 10min Rule
+The wheel host can trigger a 10min timer, this is a hard cut off for film selection, any slots not filled in when the timer runs out will be lost. 
+The host can also set shorter timers if approprate.
 
 ## Language Rule
 As the wheel is English-speaking, films must have an English dub available for accessibility.

@@ -15,8 +15,9 @@ If its your first ever wheel, you get 2 skips, you are also exempt from the 15mi
 
 # Rules
 
-## 15min Rule
-The wheel host can trigger a 15min timer, this is a hard cut off for film selection, any slots not filled in when the timer runs out will be lost.
+## 10min Rule
+The wheel host can trigger a 10min timer, this is a hard cut off for film selection, any slots not filled in when the timer runs out will be lost. 
+The host can also set shorter timers if approprate.
 
 ## Repeat Rule
 A film that wins the wheel is banned for the rest of the calendar year to encourage variety. The list of films that have won in the current year can be seen [here](https://github.com/Andy-Mckelvey05/TheWheel/blob/main/Banned%20Movies.txt).
