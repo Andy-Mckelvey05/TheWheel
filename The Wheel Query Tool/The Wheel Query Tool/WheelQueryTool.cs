@@ -423,69 +423,71 @@ namespace The_Wheel_Query_Tool
 
         private void btn_NameAtoZ_Click(object sender, EventArgs e)
         {
-            allSubmissions = allSubmissions
-                .OrderBy(x => x.MovieName)
-                .ThenBy(x => x.ReleaseYear)
-                .ThenBy(x => x.DateWon)
-                .ToList();
+            if (btn_NameAtoZ.Text == "A → Z")
+            {
+                btn_NameAtoZ.Text = "Z → A";
+                allSubmissions = allSubmissions
+                    .OrderBy(x => x.MovieName)
+                    .ThenBy(x => x.ReleaseYear)
+                    .ThenBy(x => x.DateWon)
+                    .ToList();
+            }
+            else
+            {
+                btn_NameAtoZ.Text = "A → Z";
+                allSubmissions = allSubmissions
+                    .OrderByDescending(x => x.MovieName)
+                    .ThenBy(x => x.ReleaseYear)
+                    .ThenBy(x => x.DateWon)
+                    .ToList();
+            }
 
             RefreshDisplay();
         }
-
-
-        private void btn_NameZtoA_Click(object sender, EventArgs e)
-        {
-            allSubmissions = allSubmissions
-                .OrderByDescending(x => x.MovieName)
-                .ThenBy(x => x.ReleaseYear)
-                .ThenBy(x => x.DateWon)
-                .ToList();
-
-            RefreshDisplay();
-        }
-
-
-        private void btn_YearOldtoNew_Click(object sender, EventArgs e)
-        {
-            allSubmissions = allSubmissions
-                .OrderBy(x => x.ReleaseYear)
-                .ThenBy(x => x.MovieName)
-                .ThenBy(x => x.DateWon)
-                .ToList();
-
-            RefreshDisplay();
-        }
-
 
         private void btn_YearNewtoOld_Click(object sender, EventArgs e)
         {
-            allSubmissions = allSubmissions
-                .OrderByDescending(x => x.ReleaseYear)
-                .ThenBy(x => x.MovieName)
-                .ThenBy(x => x.DateWon)
-                .ToList();
+            if (btn_YearNewtoOld.Text == "New → Old")
+            {
+                btn_YearNewtoOld.Text = "Old → New";
+                allSubmissions = allSubmissions
+                    .OrderByDescending(x => x.ReleaseYear)
+                    .ThenBy(x => x.MovieName)
+                    .ThenBy(x => x.DateWon)
+                    .ToList();
+            }
+            else
+            {
+                btn_YearNewtoOld.Text = "New → Old";
+
+                allSubmissions = allSubmissions
+                    .OrderBy(x => x.ReleaseYear)
+                    .ThenBy(x => x.MovieName)
+                    .ThenBy(x => x.DateWon)
+                    .ToList();
+            }
 
             RefreshDisplay();
         }
-
-
-        private void btn_WinsOldtoNew_Click(object sender, EventArgs e)
-        {
-            allSubmissions = allSubmissions
-                .OrderBy(x => x.DateWon ?? DateTime.MaxValue)
-                .ThenBy(x => x.MovieName)
-                .ToList();
-
-            RefreshDisplay();
-        }
-
 
         private void btn_WinsNewtoOld_Click(object sender, EventArgs e)
         {
-            allSubmissions = allSubmissions
-                .OrderByDescending(x => x.DateWon ?? DateTime.MinValue)
-                .ThenBy(x => x.MovieName)
-                .ToList();
+            if (btn_WinsNewtoOld.Text == "New → Old")
+            {
+                btn_WinsNewtoOld.Text = "Old → New";
+                allSubmissions = allSubmissions
+                    .OrderByDescending(x => x.DateWon ?? DateTime.MinValue)
+                    .ThenBy(x => x.MovieName)
+                    .ToList();
+            }
+            else
+            {
+                btn_WinsNewtoOld.Text = "New → Old";
+                allSubmissions = allSubmissions
+                    .OrderBy(x => x.DateWon ?? DateTime.MaxValue)
+                    .ThenBy(x => x.MovieName)
+                    .ToList();
+            }
 
             RefreshDisplay();
         }
