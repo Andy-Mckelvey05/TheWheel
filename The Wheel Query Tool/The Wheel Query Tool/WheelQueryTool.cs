@@ -22,7 +22,7 @@ namespace The_Wheel_Query_Tool
             PopulateQueryComboBox();
 
             btn_CustomQuery_Click(null, EventArgs.Empty);
-            btn_WinsNewtoOld_Click(null, EventArgs.Empty);
+            btn_SortWins_Click(null, EventArgs.Empty);
         }
 
 
@@ -421,11 +421,11 @@ namespace The_Wheel_Query_Tool
         }
 
 
-        private void btn_NameAtoZ_Click(object sender, EventArgs e)
+        private void btn_SortName_Click(object sender, EventArgs e)
         {
-            if (btn_NameAtoZ.Text == "A → Z")
+            if (btn_SortName.Text == "A → Z")
             {
-                btn_NameAtoZ.Text = "Z → A";
+                btn_SortName.Text = "Z → A";
                 allSubmissions = allSubmissions
                     .OrderBy(x => x.MovieName)
                     .ThenBy(x => x.ReleaseYear)
@@ -434,7 +434,7 @@ namespace The_Wheel_Query_Tool
             }
             else
             {
-                btn_NameAtoZ.Text = "A → Z";
+                btn_SortName.Text = "A → Z";
                 allSubmissions = allSubmissions
                     .OrderByDescending(x => x.MovieName)
                     .ThenBy(x => x.ReleaseYear)
@@ -445,11 +445,11 @@ namespace The_Wheel_Query_Tool
             RefreshDisplay();
         }
 
-        private void btn_YearNewtoOld_Click(object sender, EventArgs e)
+        private void btn_SortYear_Click(object sender, EventArgs e)
         {
-            if (btn_YearNewtoOld.Text == "New → Old")
+            if (btn_SortYear.Text == "New → Old")
             {
-                btn_YearNewtoOld.Text = "Old → New";
+                btn_SortYear.Text = "Old → New";
                 allSubmissions = allSubmissions
                     .OrderByDescending(x => x.ReleaseYear)
                     .ThenBy(x => x.MovieName)
@@ -458,7 +458,7 @@ namespace The_Wheel_Query_Tool
             }
             else
             {
-                btn_YearNewtoOld.Text = "New → Old";
+                btn_SortYear.Text = "New → Old";
 
                 allSubmissions = allSubmissions
                     .OrderBy(x => x.ReleaseYear)
@@ -470,11 +470,11 @@ namespace The_Wheel_Query_Tool
             RefreshDisplay();
         }
 
-        private void btn_WinsNewtoOld_Click(object sender, EventArgs e)
+        private void btn_SortWins_Click(object sender, EventArgs e)
         {
-            if (btn_WinsNewtoOld.Text == "New → Old")
+            if (btn_SortWins.Text == "New → Old")
             {
-                btn_WinsNewtoOld.Text = "Old → New";
+                btn_SortWins.Text = "Old → New";
                 allSubmissions = allSubmissions
                     .OrderByDescending(x => x.DateWon ?? DateTime.MinValue)
                     .ThenBy(x => x.MovieName)
@@ -482,7 +482,7 @@ namespace The_Wheel_Query_Tool
             }
             else
             {
-                btn_WinsNewtoOld.Text = "New → Old";
+                btn_SortWins.Text = "New → Old";
                 allSubmissions = allSubmissions
                     .OrderBy(x => x.DateWon ?? DateTime.MaxValue)
                     .ThenBy(x => x.MovieName)
@@ -505,7 +505,7 @@ namespace The_Wheel_Query_Tool
 
             cmb_CustomQuerys.SelectedIndex = 0;
             btn_CustomQuery_Click(null, EventArgs.Empty);
-            btn_WinsNewtoOld_Click(null, EventArgs.Empty);
+            btn_SortWins_Click(null, EventArgs.Empty);
         }
 
         #endregion

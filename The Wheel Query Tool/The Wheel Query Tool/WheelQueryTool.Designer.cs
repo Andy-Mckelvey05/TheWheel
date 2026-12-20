@@ -33,9 +33,9 @@
             txb_QueryInput = new TextBox();
             ltb_QueryDisplay = new ListBox();
             gbx_Sorting = new GroupBox();
-            btn_WinsNewtoOld = new Button();
-            btn_YearNewtoOld = new Button();
-            btn_NameAtoZ = new Button();
+            btn_SortWins = new Button();
+            btn_SortYear = new Button();
+            btn_SortName = new Button();
             lbl_Wins = new Label();
             lbl_Year = new Label();
             lbl_Name = new Label();
@@ -88,9 +88,9 @@
             // 
             // gbx_Sorting
             // 
-            gbx_Sorting.Controls.Add(btn_WinsNewtoOld);
-            gbx_Sorting.Controls.Add(btn_YearNewtoOld);
-            gbx_Sorting.Controls.Add(btn_NameAtoZ);
+            gbx_Sorting.Controls.Add(btn_SortWins);
+            gbx_Sorting.Controls.Add(btn_SortYear);
+            gbx_Sorting.Controls.Add(btn_SortName);
             gbx_Sorting.Controls.Add(lbl_Wins);
             gbx_Sorting.Controls.Add(lbl_Year);
             gbx_Sorting.Controls.Add(lbl_Name);
@@ -102,47 +102,47 @@
             gbx_Sorting.TabStop = false;
             gbx_Sorting.Text = "Sorting:";
             // 
-            // btn_WinsNewtoOld
+            // btn_SortWins
             // 
-            btn_WinsNewtoOld.BackColor = Color.FromArgb(186, 225, 255);
-            btn_WinsNewtoOld.FlatAppearance.BorderColor = Color.Black;
-            btn_WinsNewtoOld.FlatStyle = FlatStyle.Flat;
-            btn_WinsNewtoOld.Font = new Font("Consolas", 12F, FontStyle.Bold);
-            btn_WinsNewtoOld.Location = new Point(218, 50);
-            btn_WinsNewtoOld.Name = "btn_WinsNewtoOld";
-            btn_WinsNewtoOld.Size = new Size(100, 48);
-            btn_WinsNewtoOld.TabIndex = 7;
-            btn_WinsNewtoOld.Text = "New → Old";
-            btn_WinsNewtoOld.UseVisualStyleBackColor = false;
-            btn_WinsNewtoOld.Click += btn_WinsNewtoOld_Click;
+            btn_SortWins.BackColor = Color.FromArgb(186, 225, 255);
+            btn_SortWins.FlatAppearance.BorderColor = Color.Black;
+            btn_SortWins.FlatStyle = FlatStyle.Flat;
+            btn_SortWins.Font = new Font("Consolas", 12F, FontStyle.Bold);
+            btn_SortWins.Location = new Point(218, 50);
+            btn_SortWins.Name = "btn_SortWins";
+            btn_SortWins.Size = new Size(100, 48);
+            btn_SortWins.TabIndex = 7;
+            btn_SortWins.Text = "New → Old";
+            btn_SortWins.UseVisualStyleBackColor = false;
+            btn_SortWins.Click += btn_SortWins_Click;
             // 
-            // btn_YearNewtoOld
+            // btn_SortYear
             // 
-            btn_YearNewtoOld.BackColor = Color.FromArgb(186, 225, 255);
-            btn_YearNewtoOld.FlatAppearance.BorderColor = Color.Black;
-            btn_YearNewtoOld.FlatStyle = FlatStyle.Flat;
-            btn_YearNewtoOld.Font = new Font("Consolas", 12F, FontStyle.Bold);
-            btn_YearNewtoOld.Location = new Point(112, 50);
-            btn_YearNewtoOld.Name = "btn_YearNewtoOld";
-            btn_YearNewtoOld.Size = new Size(100, 48);
-            btn_YearNewtoOld.TabIndex = 5;
-            btn_YearNewtoOld.Text = "New → Old";
-            btn_YearNewtoOld.UseVisualStyleBackColor = false;
-            btn_YearNewtoOld.Click += btn_YearNewtoOld_Click;
+            btn_SortYear.BackColor = Color.FromArgb(186, 225, 255);
+            btn_SortYear.FlatAppearance.BorderColor = Color.Black;
+            btn_SortYear.FlatStyle = FlatStyle.Flat;
+            btn_SortYear.Font = new Font("Consolas", 12F, FontStyle.Bold);
+            btn_SortYear.Location = new Point(112, 50);
+            btn_SortYear.Name = "btn_SortYear";
+            btn_SortYear.Size = new Size(100, 48);
+            btn_SortYear.TabIndex = 5;
+            btn_SortYear.Text = "New → Old";
+            btn_SortYear.UseVisualStyleBackColor = false;
+            btn_SortYear.Click += btn_SortYear_Click;
             // 
-            // btn_NameAtoZ
+            // btn_SortName
             // 
-            btn_NameAtoZ.BackColor = Color.FromArgb(186, 225, 255);
-            btn_NameAtoZ.FlatAppearance.BorderColor = Color.Black;
-            btn_NameAtoZ.FlatStyle = FlatStyle.Flat;
-            btn_NameAtoZ.Font = new Font("Consolas", 12F, FontStyle.Bold);
-            btn_NameAtoZ.Location = new Point(6, 50);
-            btn_NameAtoZ.Name = "btn_NameAtoZ";
-            btn_NameAtoZ.Size = new Size(100, 48);
-            btn_NameAtoZ.TabIndex = 3;
-            btn_NameAtoZ.Text = "A → Z";
-            btn_NameAtoZ.UseVisualStyleBackColor = false;
-            btn_NameAtoZ.Click += btn_NameAtoZ_Click;
+            btn_SortName.BackColor = Color.FromArgb(186, 225, 255);
+            btn_SortName.FlatAppearance.BorderColor = Color.Black;
+            btn_SortName.FlatStyle = FlatStyle.Flat;
+            btn_SortName.Font = new Font("Consolas", 12F, FontStyle.Bold);
+            btn_SortName.Location = new Point(6, 50);
+            btn_SortName.Name = "btn_SortName";
+            btn_SortName.Size = new Size(100, 48);
+            btn_SortName.TabIndex = 3;
+            btn_SortName.Text = "A → Z";
+            btn_SortName.UseVisualStyleBackColor = false;
+            btn_SortName.Click += btn_SortName_Click;
             // 
             // lbl_Wins
             // 
@@ -253,9 +253,9 @@
         private TextBox txb_QueryInput;
         private ListBox ltb_QueryDisplay;
         private GroupBox gbx_Sorting;
-        private Button btn_WinsNewtoOld;
-        private Button btn_YearNewtoOld;
-        private Button btn_NameAtoZ;
+        private Button btn_SortWins;
+        private Button btn_SortYear;
+        private Button btn_SortName;
         private Label lbl_Wins;
         private Label lbl_Year;
         private Label lbl_Name;
