@@ -22,7 +22,8 @@ namespace The_Wheel_Query_Tool
             PopulateQueryComboBox();
 
             btn_CustomQuery_Click(null, EventArgs.Empty);
-            btn_SortWins_Click(null, EventArgs.Empty);
+            sortWins_NewToOld();
+            RefreshDisplay();
         }
 
 
@@ -425,71 +426,94 @@ namespace The_Wheel_Query_Tool
         {
             if (btn_SortName.Text == "A → Z")
             {
-                btn_SortName.Text = "Z → A";
-                allSubmissions = allSubmissions
-                    .OrderBy(x => x.MovieName)
-                    .ThenBy(x => x.ReleaseYear)
-                    .ThenBy(x => x.DateWon)
-                    .ToList();
+                sortName_AtoZ();
             }
             else
             {
-                btn_SortName.Text = "A → Z";
-                allSubmissions = allSubmissions
-                    .OrderByDescending(x => x.MovieName)
-                    .ThenBy(x => x.ReleaseYear)
-                    .ThenBy(x => x.DateWon)
-                    .ToList();
+                sortName_ZtoA();
             }
 
             RefreshDisplay();
+        }
+        private void sortName_AtoZ()
+        {
+            btn_SortName.Text = "Z → A";
+            allSubmissions = allSubmissions
+                .OrderBy(x => x.MovieName)
+                .ThenBy(x => x.ReleaseYear)
+                .ThenBy(x => x.DateWon)
+                .ToList();
+        }
+        private void sortName_ZtoA()
+        {
+            btn_SortName.Text = "A → Z";
+            allSubmissions = allSubmissions
+                .OrderByDescending(x => x.MovieName)
+                .ThenBy(x => x.ReleaseYear)
+                .ThenBy(x => x.DateWon)
+                .ToList();
         }
 
         private void btn_SortYear_Click(object sender, EventArgs e)
         {
             if (btn_SortYear.Text == "New → Old")
             {
-                btn_SortYear.Text = "Old → New";
-                allSubmissions = allSubmissions
-                    .OrderByDescending(x => x.ReleaseYear)
-                    .ThenBy(x => x.MovieName)
-                    .ThenBy(x => x.DateWon)
-                    .ToList();
+                sortYear_NewToOld();
             }
             else
             {
-                btn_SortYear.Text = "New → Old";
-
-                allSubmissions = allSubmissions
-                    .OrderBy(x => x.ReleaseYear)
-                    .ThenBy(x => x.MovieName)
-                    .ThenBy(x => x.DateWon)
-                    .ToList();
+                sortYear_OldToNew();
             }
 
             RefreshDisplay();
+        }
+        private void sortYear_NewToOld()
+        {
+            btn_SortYear.Text = "Old → New";
+            allSubmissions = allSubmissions
+                .OrderByDescending(x => x.ReleaseYear)
+                .ThenBy(x => x.MovieName)
+                .ThenBy(x => x.DateWon)
+                .ToList();
+        }
+        private void sortYear_OldToNew()
+        {
+            btn_SortYear.Text = "New → Old";
+            allSubmissions = allSubmissions
+                .OrderBy(x => x.ReleaseYear)
+                .ThenBy(x => x.MovieName)
+                .ThenBy(x => x.DateWon)
+                .ToList();
         }
 
         private void btn_SortWins_Click(object sender, EventArgs e)
         {
             if (btn_SortWins.Text == "New → Old")
             {
-                btn_SortWins.Text = "Old → New";
-                allSubmissions = allSubmissions
-                    .OrderByDescending(x => x.DateWon ?? DateTime.MinValue)
-                    .ThenBy(x => x.MovieName)
-                    .ToList();
+                sortWins_NewToOld();
             }
             else
             {
-                btn_SortWins.Text = "New → Old";
-                allSubmissions = allSubmissions
-                    .OrderBy(x => x.DateWon ?? DateTime.MaxValue)
-                    .ThenBy(x => x.MovieName)
-                    .ToList();
+                sortWins_OldToNew();
             }
 
             RefreshDisplay();
+        }
+        private void sortWins_NewToOld() 
+        {
+            btn_SortWins.Text = "Old → New";
+            allSubmissions = allSubmissions
+                .OrderByDescending(x => x.DateWon ?? DateTime.MinValue)
+                .ThenBy(x => x.MovieName)
+                .ToList();
+        }
+        private void sortWins_OldToNew()
+        {
+            btn_SortWins.Text = "New → Old";
+            allSubmissions = allSubmissions
+                .OrderBy(x => x.DateWon ?? DateTime.MaxValue)
+                .ThenBy(x => x.MovieName)
+                .ToList();
         }
 
         #endregion
@@ -505,7 +529,8 @@ namespace The_Wheel_Query_Tool
 
             cmb_CustomQuerys.SelectedIndex = 0;
             btn_CustomQuery_Click(null, EventArgs.Empty);
-            btn_SortWins_Click(null, EventArgs.Empty);
+            sortWins_NewToOld();
+            RefreshDisplay();
         }
 
         #endregion
