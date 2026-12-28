@@ -1,7 +1,7 @@
 ﻿[
   [
-    "2026 Winners",
-    "SELECT * FROM wheel_submissions\n\tWHERE EXISTS (\n\tSELECT 1\n\tFROM json_each(dates_won)\n\tWHERE json_each.value LIKE '2026-%'\n);"
+    "Winners by Year",
+    "WITH settings AS (\n\tSELECT 2026 AS year\n)\nSELECT movie_name, release_year, letterboxd_link,\n\t(\n\t\tSELECT json_group_array(value)\n\t\tFROM json_each(dates_won)\n\t\tWHERE value LIKE settings.year || '-%'\n\t) AS dates_won\nFROM wheel_submissions, settings\nWHERE EXISTS (\n\tSELECT 1\n\tFROM json_each(dates_won)\n\tWHERE value LIKE settings.year || '-%'\n);"
   ],
   [
     "Multi Year Winners",
