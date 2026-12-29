@@ -6,16 +6,16 @@ _ _
 
 _ _
 ### What Is The Wheel?
-Each participant lists *X* films, each one of these films is put into a randomized wheel.
+Each participant (Wheeler) lists *X* films, each one of these films is put into a randomized wheel.
 The film selected by the wheel is removed unless skipped, this is repeated until one film remains. We all then watch the last remaining film.
 
 _ _
 ### What Is A Skip?
-Once per wheel, each participant can save a film from being removed by using their skip. A skip protects the film for that spin only. If you still have your skip when on the final spin, it will be used automatically.
+Once per wheel, each Wheeler can save a film from being removed by using their skip. A skip protects the film for that spin only. If you still have your skip when on the final spin, it will be used automatically.
 
 _ _
-### New Comer / Birthday Bonus
-If its your Birthday or first ever wheel, you get 2 skips, you are also exempt from the 15min rule.
+### New Wheelers Bonus
+If it's your first ever wheel, you get 2 skips, you are also exempt from the 15min rule.
 
 _ _
 # Rules
@@ -47,4 +47,4 @@ A sequel film cannot be put on the wheel until its predecessors have been seen b
     - For example `The Simpsons Movie`, or `El Camino: A Breaking Bad Movie`
 
 ### Sequel Veto
-Since films may have already been watched outside of the wheel's scope, a participant can call for a Sequel Veto vote. If the wheel's participants agree **unanimously**, the sequel can be put on the wheel.
+Since films may have already been watched outside of the wheel's scope, a Wheeler can call for a Sequel Veto vote. If all Wheelers in the current wheel agree **unanimously**, the sequel can be put on the wheel.

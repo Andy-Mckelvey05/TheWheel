@@ -36,15 +36,15 @@ Triggered events can be started by the host at any time to mix things up.
 _ _
 ## The Winner Takes It All
 
-- Everyone's names go in the wheel instead of films, the winner of the wheel gets to pick the film.
+- Every Wheeler's name goes in the wheel instead of films, the winner of the wheel gets to pick the film.
 - Whoever the wheel lands on picks the film.
-- No Skips
+- No Skips.
 
 _ _
 ## TrivWheel
 
 - To use a skip, you must first answer a trivia question correctly.
-- When someone tries to skip, everyone else's names go on a second wheel. Whoever it lands on asks the skipper a trivia question.
+- When a Wheeler tries to skip, all the other Wheelers' names go on a second wheel. Whoever it lands on asks the skipper a trivia question.
 - Wrong answers consume your skip.
 
 _ _
