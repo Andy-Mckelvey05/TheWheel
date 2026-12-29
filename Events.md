@@ -1,18 +1,22 @@
 # Events
 
+_ _
 ### What Are Events?
 Events are special versions of the wheel that take place for special occasions. Events may have their own rules or addons that differ from the normal wheel.
 
+_ _
 # Seasonal Events
 
 Seasonal events happen at specific times of the year.
 
+_ _
 ## HalloWheel
 **Runs:** October 17th – 31st
 
 - Only spooky films can be put on the wheel.
 - A spooky film is any horror film, or any film that's scary or creepy.
 
+_ _
 ## 12 Days of Wheelmas
 **Runs:** December 14th – 25th
 
@@ -24,20 +28,24 @@ Seasonal events happen at specific times of the year.
 - Films Celebrating other winter holidays are valid (e.g. Hanukkah, Kwanzaa, Winter Solstice, etc.)
 - `Sequel Rule` Does not apply during this event.
 
+_ _
 # Triggered Events
 
 Triggered events can be started by the host at any time to mix things up.
 
+_ _
 ## The Winner Takes It All
 
 - Everyone's names go in the wheel instead of films, the winner of the wheel gets to pick the film.
 - Whoever the wheel lands on picks the film.
 - No Skips
 
+_ _
 ## TrivWheel
 
 - To use a skip, you must first answer a trivia question correctly.
 - When someone tries to skip, everyone else's names go on a second wheel. Whoever it lands on asks the skipper a trivia question.
 - Wrong answers consume your skip.
 
+_ _
 ***Feel free to suggest new Events!***
