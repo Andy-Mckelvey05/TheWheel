@@ -34,6 +34,11 @@ _ _
 Triggered events can be started by the host at any time to mix things up.
 
 _ _
+## BirthWheel
+
+- The birthday Wheeler gets 3 skips and 3 extra movie slots to work with. They are also exempt from the 15min rule.
+
+_ _
 ## The Winner Takes It All
 
 - Every Wheeler's name goes in the wheel instead of films, the winner of the wheel gets to pick the film.
@@ -46,6 +51,14 @@ _ _
 - To use a skip, you must first answer a trivia question correctly.
 - When a Wheeler tries to skip, all the other Wheelers' names go on a second wheel. Whoever it lands on asks the skipper a trivia question.
 - Wrong answers consume your skip.
+
+_ _
+## ConquerWheel
+
+- Every Wheeler starts with 6 film slots.
+- Wheels names are doubles and put into a randomly sorted list.
+- From top down, each Wheeler picks another Wheeler to attack and rolls a D6 (or the host screenshares).
+- They steal that many film slots from the Wheeler they attacked.
 
 _ _
 ***Feel free to suggest new Events!***
