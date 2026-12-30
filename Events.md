@@ -56,9 +56,9 @@ _ _
 ## ConquerWheel
 
 - Every Wheeler starts with 6 film slots.
-- Wheels names are doubles and put into a randomly sorted list.
-- From top down, each Wheeler picks another Wheeler to attack and rolls a D6 (or the host screenshares).
-- They steal that many film slots from the Wheeler they attacked.
-
+- Each Wheeler's name goes on a second wheel twice (the Person Wheel).
+- Spin the Person Wheel. Whoever it lands on gets to attack another Wheeler.
+- The attacker rolls a D6 (or the host screenshares).
+- The attacker takes that many film slots from their victim.
 _ _
 ***Feel free to suggest new Events!***
